@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Selection Summarizer",
+  "version": "1.0.0",
+  "description": "Right-click selected text on any webpage to get a 3-sentence AI summary using the OpenAI API.",
+  "permissions": ["contextMenus", "storage", "activeTab", "scripting"],
+  "host_permissions": ["https://api.openai.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["popup.css"]
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "Selection Summarizer settings"
+  }
+}
